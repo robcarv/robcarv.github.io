@@ -144,8 +144,8 @@ tbody td{padding:.45rem .75rem;border-bottom:1px solid rgba(255,255,255,.03);col
 let healthData = null;
 let countdown = 60;
 let timer = null;
-const NODE_ORDER = ['TrueNAS','Proxmox','VM100','VM200','VM400'];
-const ROLE_ICONS = {storage:'💾', hypervisor:'🖥️', vm:'📦'};
+const NODE_ORDER = ['TrueNAS','Proxmox','VM100','VM200','VM400','rasp4'];
+const ROLE_ICONS = {storage:'💾', hypervisor:'🖥️', vm:'📦', edge:'🍓'};
 
 async function loadData() {
   try {
@@ -216,7 +216,7 @@ function render() {
   const arch = d.arch || null;
   html += `
   <div class="pi-section animate-in">
-    <div class="pi-header"><h2>Architecture</h2><div class="pi-meta"><span>Proxmox VE · TrueNAS SCALE · 3 VMs</span></div></div>
+    <div class="pi-header"><h2>Architecture</h2><div class="pi-meta"><span>Proxmox VE · TrueNAS SCALE · 3 VMs · 1 edge node</span></div></div>
     <div class="grid grid-4" style="margin-bottom:1rem">
       <div class="card" style="text-align:center">
         <div class="card-title">💾 Storage</div>
@@ -234,9 +234,14 @@ function render() {
         <div class="card-sub">services · security · radio</div>
       </div>
       <div class="card" style="text-align:center">
+        <div class="card-title">🍓 Edge node</div>
+        <div class="card-value" style="font-size:1.2rem;color:var(--orange)">rasp4 (Pi 4)</div>
+        <div class="card-sub">Docker · portable HDD · dashboards</div>
+      </div>
+      <div class="card" style="text-align:center">
         <div class="card-title">📡 Monitoring</div>
         <div class="card-value" style="font-size:1.2rem;color:var(--green)">Netdata</div>
-        <div class="card-sub">All nodes · port 19999</div>
+        <div class="card-sub">Single UI · Telegram alerts</div>
       </div>
     </div>
   </div>`;

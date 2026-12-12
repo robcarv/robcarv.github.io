@@ -180,7 +180,7 @@ function render() {
   // --- Visão geral da arquitetura ---
   html += `
   <div class="pi-section animate-in">
-    <div class="pi-header"><h2>Arquitetura</h2><div class="pi-meta"><span>Proxmox VE · TrueNAS SCALE · 3 VMs</span></div></div>
+    <div class="pi-header"><h2>Arquitetura</h2><div class="pi-meta"><span>Proxmox VE · TrueNAS SCALE · 3 VMs · 1 nó de borda</span></div></div>
     <div class="grid grid-4" style="margin-bottom:1rem">
       <div class="card" style="text-align:center">
         <div class="card-title">💾 Storage</div>
@@ -198,14 +198,19 @@ function render() {
         <div class="card-sub">services · security · radio</div>
       </div>
       <div class="card" style="text-align:center">
+        <div class="card-title">🍓 Nó de borda</div>
+        <div class="card-value" style="font-size:1.2rem;color:var(--orange)">rasp4 (Pi 4)</div>
+        <div class="card-sub">Docker · HD portátil · dashboards</div>
+      </div>
+      <div class="card" style="text-align:center">
         <div class="card-title">📡 Monitoramento</div>
         <div class="card-value" style="font-size:1.2rem;color:var(--green)">Netdata</div>
-        <div class="card-sub">Todos os nodes · porta 19999</div>
+        <div class="card-sub">UI única · alertas no Telegram</div>
       </div>
     </div>
   </div>`;
 
-  for (const name of ['TrueNAS','Proxmox','VM100','VM200','VM400']) {
+  for (const name of ['TrueNAS','Proxmox','VM100','VM200','VM400','rasp4']) {
     const n = d.nodes[name];
     if (!n || n.status==='fail') {
       html += `<div class="pi-section animate-in"><div class="pi-header"><h2>${name}</h2><span class="badge badge-fail"><span class="dot dot-fail"></span>Offline</span></div></div>`;
@@ -220,7 +225,7 @@ function render() {
     const net = n.network||{};
     const diskIO = n.disk_io||{};
     const procs = n.processes||{};
-    const roleIcon = {storage:'💾', hypervisor:'🖥️', vm:'📦'}[n.role]||'🖥️';
+    const roleIcon = {storage:'💾', hypervisor:'🖥️', vm:'📦', edge:'🍓'}[n.role]||'🖥️';
 
     html += `
     <div class="pi-section animate-in">

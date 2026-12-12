@@ -494,6 +494,9 @@ main{margin-left:var(--sidebar-w);min-height:100vh;padding-bottom:60px}
     <a href="#skills" class="sidebar-link" onclick="scrollToSection('skills')" title="Skills">
       <i class="las la-code"></i><span class="sidebar-label">Skills</span>
     </a>
+    <a href="#recommendations" class="sidebar-link" onclick="scrollToSection('recommendations')" title="Recommendations">
+      <i class="las la-quote-right"></i><span class="sidebar-label">Recommendations</span>
+    </a>
     <a href="#portfolio" class="sidebar-link" onclick="scrollToSection('portfolio')" title="Portfolio">
       <i class="las la-laptop"></i><span class="sidebar-label">Portfolio</span>
     </a>
@@ -615,6 +618,157 @@ main{margin-left:var(--sidebar-w);min-height:100vh;padding-bottom:60px}
       <h2 class="section-title">My Skillset</h2>
       <div class="toolbar" id="skills-filters"></div>
       <div class="skills-grid" id="skillsGrid"><div class="loading">Loading skills...</div></div>
+    </div>
+  </section>
+
+
+  <!-- RECOMMENDATIONS -->
+  <section id="recommendations" class="section">
+    <div class="container">
+      <div class="section-header">
+        <i class="las la-quote-right section-icon"></i>
+        <span class="section-tag">RECOMMENDATIONS</span>
+      </div>
+      <h2 class="section-title">What colleagues say</h2>
+      <p style="color:var(--muted);max-width:760px;margin:-.5rem 0 1.75rem;font-size:.92rem;line-height:1.6">
+        Recommendations received on LinkedIn from people I worked with at TOTVS and beyond.
+        <a href="https://www.linkedin.com/in/rac-carvalho/details/recommendations/" target="_blank" rel="noopener"
+           style="color:var(--accent);text-decoration:none">See all on LinkedIn &rarr;</a>
+      </p>
+
+      <div class="grid-3" id="recommendations-grid">
+
+        <div class="card">
+          <div class="card-title">Roberto Sant'Anna</div>
+          <div class="card-sub">ERP Supervisor &middot; Product Owner &middot; Agile &middot; People &amp; Project Management</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked in the same team &middot; Dec 2023</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Robert is a professional with strategic analytical capability and a strong focus on results.
+            He is proactive, dedicated and always open to feedback, genuinely looking for improvement and new learning.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Kelen Galindo</div>
+          <div class="card-sub">Product Manager at Genial Investimentos</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked in the same team &middot; Nov 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;I had the opportunity to work with Robert at TOTVS for two years and I learned a lot from him.
+            He is a senior and highly qualified professional for his role: rational, dedicated and up to date,
+            he always shares his knowledge and helps other employees. Besides being very pleasant to work with,
+            he certainly contributes to the organisation's environment.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Fernanda Pereira Jardim</div>
+          <div class="card-sub">Agile Master at TOTVS &middot; SFC &middot; MBA &middot; Management 3.0</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked in the same team &middot; Nov 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Robert always showed great interest in evolving his technical knowledge. In his deliveries he showed
+            total commitment to reaching the final resolution and customer satisfaction. He has a very helpful and
+            communicative profile. I wish him a lot of success in this new stage.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Felipe Duarte Luna</div>
+          <div class="card-sub">Software Engineer at TOTVS &middot; ADVPL &middot; Angular &middot; C# &middot; .NET</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked at the same company &middot; Oct 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Extremely competent professional, works very well in a team. Always willing to find solutions in an
+            agile and assertive way. He knows how to deal with daily pressure and inspires confidence and technical knowledge.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Luis Romano</div>
+          <div class="card-sub">Data Engineer &middot; BI &amp; Analytics &middot; SQL &middot; BigQuery &middot; Power BI</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Robert was senior to Luis &middot; Oct 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Working with Robert is like working with a teacher: he does not hand you the answer, he makes you
+            think &mdash; which for me is a huge differentiator. For many professionals giving the answer is much easier,
+            yet he takes the harder path. I am not sure he realises it, but he adds far more than he imagines.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Marcos Roberto Barros da Silva</div>
+          <div class="card-sub">Team Leader, Prime Customer Support at TOTVS</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked in the same team &middot; Oct 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;I had the privilege of working with Robert at TOTVS. He is an excellent professional, highly qualified,
+            with great ease and skill for teamwork &mdash; collaborative and engaged, and he treats the demands delegated
+            to him with real responsibility. He also has an outstanding ability to share knowledge with his peers, which
+            contributed significantly to the team's growth, always keeping his ethics and focus. I am proud to have worked
+            with him, and I hope other professionals get the chance to learn from Robert &mdash; an excellent professional
+            and human being.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Fl&aacute;vio Santos</div>
+          <div class="card-sub">Systems Analyst &middot; Protheus at CIEE</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked in the same team &middot; Oct 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Robert is an excellent professional, standing out mainly for his knowledge and for spreading it,
+            raising the knowledge and experience of the professionals around him. It was a great pleasure to work with Robert.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Jos&eacute; Felipe Rodrigues da Silva</div>
+          <div class="card-sub">Software Development Analyst at TOTVS</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked at the same company &middot; Sep 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Excellent professional. We had the opportunity to work together at TOTVS. Excellent knowledge of
+            programming languages, databases and finance. A professional who really makes a difference and stands out
+            for his professionalism.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Soraia Domingos Palhano</div>
+          <div class="card-sub">Initiatives Coordinator at TOTVS</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Soraia managed Robert directly &middot; Sep 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Robert continuously pursues self-development, is assiduous and committed to his deliveries.
+            His highlights are technical competence and knowledge of the Finance business rules. A good professional.
+            I wish him success in his new journey.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Eric Figueiredo</div>
+          <div class="card-sub">Systems Analyst &middot; ERP Protheus &middot; EFD REINF &middot; Agile</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked in the same team &middot; Sep 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;A great workmate, with excellent ideas and objective views for completing any task. Always seeking
+            knowledge, and he manages to spread that knowledge clearly and precisely. An excellent professional,
+            responsible with deliveries and team demands, always willing to collaborate with the team.&rdquo;
+          </blockquote>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Adriano Alves</div>
+          <div class="card-sub">Data Engineer &middot; Python &middot; SQL &middot; ETL/ELT &middot; Data Warehouse</div>
+          <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .75rem">Worked in the same team &middot; Sep 2020</div>
+          <blockquote style="margin:0;font-size:.85rem;line-height:1.6;color:var(--text);border-left:2px solid var(--accent);padding-left:.9rem">
+            &ldquo;Working with Robert was a great pleasure: he is a highly qualified professional with a very high sense
+            of responsibility and empathy for his team. Whenever I asked for his support, beyond a highly didactic
+            explanation we also talked about the most varied subjects &mdash; so he was not just a great colleague,
+            he was a mentor who made me think outside the box, and therefore a great friend that any manager would
+            want on their team.&rdquo;
+          </blockquote>
+        </div>
+
+      </div>
+
+      <div style="text-align:center;margin-top:2rem">
+        <a href="https://www.linkedin.com/in/rac-carvalho/details/recommendations/" target="_blank" rel="noopener" class="btn">
+          <i class="lab la-linkedin"></i>&nbsp; All recommendations on LinkedIn
+        </a>
+      </div>
     </div>
   </section>
 
