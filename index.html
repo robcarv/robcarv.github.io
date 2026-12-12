@@ -1469,12 +1469,21 @@ function copyPix() {
 // ============================================================
 // Email de contato montado em partes (anti-scanner de credenciais)
 const CONTACT_EMAIL = ['robert_carvalho','@','hotmail.com'].join('');
+const CONTACT_PREFIX = '[Portfolio]';   // prefixo fixo: use numa regra/filtro da caixa
+function mailtoUrl(name, email, message) {
+  const n = String(name||'').replace(/\s+/g,' ').trim().slice(0,60);
+  const subject = `${CONTACT_PREFIX} ${n || 'new contact'} — robcarv.github.io`;
+  const body = `Name: ${n}\nEmail: ${String(email||'').trim()}\n\n${String(message||'').trim()}\n`;
+  // encodeURIComponent e obrigatorio: & ou # crus cortam o body no meio
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 function handleContact(e) {
   e.preventDefault();
   const f = new FormData(e.target);
-  const body=`Name: ${f.get('name')}%0D%0AEmail: ${f.get('email')}%0D%0A%0D%0A${f.get('message')}`;
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=Portfolio Contact&body=${body}`;
-  document.getElementById('contactStatus').textContent = 'Opening email client...';
+  const url = mailtoUrl(f.get('name'), f.get('email'), f.get('message'));
+  // shortcut: mailto acima de ~2k chars e truncado pelo cliente de email; contato normal nao chega la
+  window.location.href = url;
+  document.getElementById('contactStatus').textContent = 'Opening your email app — the subject starts with [Portfolio] so it lands in the right folder.';
 }
 
 // ============================================================
