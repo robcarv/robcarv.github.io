@@ -1095,6 +1095,7 @@ function toggleRadio(url, btn) {
   } else {
     audio.src = url; audio.load();
     audio.play().then(() => {
+      window.trackInteraction?.();
       if (btn) btn.classList.add('playing');
       if (bar) bar.classList.add('visible');
       if (sBtn) sBtn.classList.add('on');
@@ -1483,6 +1484,7 @@ function handleContact(e) {
   const url = mailtoUrl(f.get('name'), f.get('email'), f.get('message'));
   // shortcut: mailto acima de ~2k chars e truncado pelo cliente de email; contato normal nao chega la
   window.location.href = url;
+  window.trackInteraction?.();
   document.getElementById('contactStatus').textContent = 'Opening your email app — the subject starts with [Portfolio] so it lands in the right folder.';
 }
 
@@ -1538,6 +1540,7 @@ async function pollRadioLive() {
     const s = stations[0];
     const song = s.now_playing?.song;
     if (!song) return;
+    radioListeners = s.listeners?.current || 0;
     renderRadio({
       is_online:s.is_online,is_live:s.live?.is_live,
       now_playing:{artist:song.artist||'',title:song.title||'',album:song.album||'',art:song.art||'',genre:song.genre||'',duration:s.now_playing?.duration||1,elapsed:s.now_playing?.elapsed||0},
@@ -1551,33 +1554,66 @@ async function pollRadioLive() {
       now_playing:{artist:song.artist||'',title:song.title||'',album:song.album||'',art:song.art||'',genre:song.genre||'',duration:s.now_playing?.duration||1,elapsed:s.now_playing?.elapsed||0},
       listeners:s.listeners?.current||0
     });
+    if (typeof paintMetrics === 'function') paintMetrics();
   } catch(e) {}
 }
 setInterval(pollRadioLive, 30000);
 setTimeout(pollRadioLive, 2000);
 
 // ============================================================
-// VISITOR COUNTER — total via counterapi.dev, online indicator
+// FOOTER METRICS — visits + interactions (abacus.jasoncameron.dev)
+// v1 do counterapi.dev morreu (HTTP 410) e devolvia NaN na tela.
 // ============================================================
-async function loadVisitorCount() {
-  const totalEl = document.getElementById('visitorCount');
-  const counted = sessionStorage.getItem('vc');
+const CNT = { base: 'https://abacus.jasoncameron.dev', ns: 'robcarv-site' };
+const cnt = async (key, mode='get') => {
   try {
-    if (!counted) {
-      // First visit this session — increment
-      const r = await fetch('https://api.counterapi.dev/v1/robcarv/visits/up');
-      const d = await r.json();
-      totalEl.textContent = `👁 ${Number(d.count).toLocaleString()} visits`;
-      sessionStorage.setItem('vc', d.count);
-    } else {
-      // Already counted — just display
-      totalEl.textContent = `👁 ${Number(counted).toLocaleString()} visits`;
-    }
-  } catch(e) {
-    let c = parseInt(localStorage.getItem('visit_count')||'0');
-    if (!counted) { c++; localStorage.setItem('visit_count',c); sessionStorage.setItem('vc',c); }
-    totalEl.textContent = `👁 ~${c.toLocaleString()} visits`;
+    // cache-buster: o navegador servia a resposta antiga e o hit nao contava
+    const r = await fetch(`${CNT.base}/${mode}/${CNT.ns}/${key}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return null;
+    const v = Number((await r.json())?.value);
+    return Number.isFinite(v) ? v : null;
+  } catch (e) { return null; }
+};
+let visits = null, interactions = null, radioListeners = 0;
+
+function myVisits() {                       // contador deste navegador
+  let c = parseInt(localStorage.getItem('visit_count') || '0', 10) || 0;
+  if (!sessionStorage.getItem('vc')) {
+    c++; localStorage.setItem('visit_count', String(c));
+    sessionStorage.setItem('vc', '1');
   }
+  return c;
+}
+
+function paintMetrics() {
+  const el = document.getElementById('visitorCount');
+  if (!el) return;
+  const parts = [];
+  if (visits !== null) parts.push(`👁 ${visits.toLocaleString()} visits`);
+  if (interactions !== null) parts.push(`⚡ ${interactions.toLocaleString()} interactions`);
+  if (radioListeners > 0) parts.push(`🎧 ${radioListeners.toLocaleString()} listening`);
+  parts.push(`this browser ${myVisits().toLocaleString()}`);
+  el.textContent = parts.join(' · ');       // nunca escreve NaN
+}
+
+async function loadVisitorCount() {
+  // ler ANTES de paintMetrics: myVisits() marca a sessao como contada
+  const firstInSession = !sessionStorage.getItem('vc');
+  paintMetrics();
+  const v = firstInSession ? await cnt('visits', 'hit') : await cnt('visits');
+  if (v !== null) visits = v;          // 429/offline: mantem o ultimo valor, nao apaga
+  if (firstInSession) sessionStorage.setItem('vc', '1');
+  const i2 = await cnt('interactions');
+  if (i2 !== null) interactions = i2;
+  paintMetrics();
+
+  // Interacao explicita do visitante: radio, formulario, links do rodape
+  window.trackInteraction = async () => {
+    const v = await cnt('interactions', 'hit');
+    if (v !== null) { interactions = v; paintMetrics(); }
+  };
+  document.querySelectorAll('.footer-links a').forEach(a =>
+    a.addEventListener('click', () => window.trackInteraction()));
 
   // Online indicator — green dot while page is active
   const onlineEl = document.getElementById('onlineNow');
@@ -1585,10 +1621,7 @@ async function loadVisitorCount() {
     onlineEl.style.color = document.hidden ? 'var(--muted)' : 'var(--green)';
     onlineEl.textContent = document.hidden ? '● away' : '● online';
   });
-  // Heartbeat every 30s to keep session alive
-  setInterval(() => {
-    localStorage.setItem('last_seen', Date.now());
-  }, 30000);
+  setInterval(() => localStorage.setItem('last_seen', Date.now()), 30000);
 }
 loadVisitorCount();
 
