@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-12 06:12",
+  "updated": "2026-12-12 07:12",
   "status": "warn",
   "nodes": {
     "TrueNAS": {
       "role": "storage",
       "cpu": {
-        "total": 9.5,
-        "user": 5.0,
-        "system": 3.3,
-        "iowait": 0.9,
-        "idle": 90.5
+        "total": 10.4,
+        "user": 5.5,
+        "system": 3.9,
+        "iowait": 0.6,
+        "idle": 89.6
       },
       "status": "ok",
       "percpu": [],
       "ram": {
-        "used_gb": 7.02,
+        "used_gb": 6.96,
         "total_gb": 15.39,
-        "percent": 45.6,
-        "available_gb": 8.36
+        "percent": 45.3,
+        "available_gb": 8.42
       },
       "swap": {
         "used_mb": 0,
@@ -25,9 +25,9 @@
         "percent": 0
       },
       "load": {
-        "1min": 0.21,
+        "1min": 0.26,
         "5min": 0.51,
-        "15min": 0.48,
+        "15min": 0.57,
         "cores": 0
       },
       "disks": [
@@ -35,22 +35,22 @@
           "mount": "/",
           "device": "/",
           "size_gb": 3149.8,
-          "used_gb": 52.4,
-          "free_gb": 3097.4,
+          "used_gb": 52.5,
+          "free_gb": 3097.3,
           "percent": 1.7
         },
         {
           "mount": "/var/lib/netdata",
           "device": "/var/lib/netdata",
-          "size_gb": 4930.2,
+          "size_gb": 4930.1,
           "used_gb": 1832.8,
-          "free_gb": 3097.4,
+          "free_gb": 3097.3,
           "percent": 37.2
         }
       ],
       "disk_io": {
-        "read_kib": 1.5,
-        "write_kib": 710.3
+        "read_kib": 582.2,
+        "write_kib": 382.0
       },
       "temperature_c": 27.8,
       "network": {
@@ -59,12 +59,12 @@
           "sent_kbps": 0
         },
         "enp1s0": {
-          "recv_kbps": 131.2,
-          "sent_kbps": 144.4
+          "recv_kbps": 171.9,
+          "sent_kbps": 1238.2
         },
         "enp2s0": {
-          "recv_kbps": 48.9,
-          "sent_kbps": 0.1
+          "recv_kbps": 47.8,
+          "sent_kbps": 0
         },
         "veth3682f3b": {
           "recv_kbps": 0.1,
@@ -75,8 +75,8 @@
           "sent_kbps": 0
         },
         "veth5adb597": {
-          "recv_kbps": 3.5,
-          "sent_kbps": 7.1
+          "recv_kbps": 0.1,
+          "sent_kbps": 0.1
         },
         "veth5c72652": {
           "recv_kbps": 0,
@@ -87,44 +87,44 @@
           "sent_kbps": 0
         },
         "veth7299212": {
-          "recv_kbps": 0.7,
-          "sent_kbps": 1.5
+          "recv_kbps": 0.3,
+          "sent_kbps": 0.2
         },
         "veth82bba96": {
-          "recv_kbps": 0.9,
-          "sent_kbps": 0.9
+          "recv_kbps": 1085.3,
+          "sent_kbps": 78.1
         },
         "veth833b0e8": {
-          "recv_kbps": 5.6,
-          "sent_kbps": 3.9
+          "recv_kbps": 4.8,
+          "sent_kbps": 3.2
         },
         "veth87377f4": {
-          "recv_kbps": 132.1,
-          "sent_kbps": 86.1
+          "recv_kbps": 98.1,
+          "sent_kbps": 57.1
         },
         "veth8ffcbe4": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "vetha25e28a": {
-          "recv_kbps": 55.8,
-          "sent_kbps": 31.0
+          "recv_kbps": 6.9,
+          "sent_kbps": 28.0
         },
         "vetha2e4aaf": {
-          "recv_kbps": 0.2,
-          "sent_kbps": 0.0
+          "recv_kbps": 0.3,
+          "sent_kbps": 0.1
         },
         "vethd1943fb": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "vethdc1ece3": {
-          "recv_kbps": 6.6,
-          "sent_kbps": 79.6
+          "recv_kbps": 5.9,
+          "sent_kbps": 69.7
         },
         "vethe59f893": {
-          "recv_kbps": 32.5,
-          "sent_kbps": 56.9
+          "recv_kbps": 28.0,
+          "sent_kbps": 6.9
         },
         "vethed275da": {
           "recv_kbps": 0.0,
@@ -135,17 +135,17 @@
           "sent_kbps": 0
         },
         "vethfcc6cbf": {
-          "recv_kbps": 1.0,
-          "sent_kbps": 1.4
+          "recv_kbps": 0,
+          "sent_kbps": 0
         }
       },
       "processes": {
-        "total": 352,
+        "total": 350,
         "running": 1,
-        "sleeping": 351,
+        "sleeping": 349,
         "threads": 0
       },
-      "uptime": "19:00",
+      "uptime": "20:00",
       "containers": [],
       "container_count": 0,
       "services": "TrueNAS SCALE — Storage (NVMe pool)"
@@ -153,19 +153,19 @@
     "Proxmox": {
       "role": "hypervisor",
       "cpu": {
-        "total": 3.1,
+        "total": 5.7,
         "user": 0.1,
         "system": 0.4,
         "iowait": 0.0,
-        "idle": 96.9
+        "idle": 94.3
       },
       "status": "ok",
       "percpu": [],
       "ram": {
-        "used_gb": 16.12,
+        "used_gb": 15.98,
         "total_gb": 27.15,
-        "percent": 59.4,
-        "available_gb": 10.68
+        "percent": 58.9,
+        "available_gb": 10.83
       },
       "swap": {
         "used_mb": 22.2,
@@ -173,9 +173,9 @@
         "percent": 0.3
       },
       "load": {
-        "1min": 0.5,
-        "5min": 0.73,
-        "15min": 0.76,
+        "1min": 0.68,
+        "5min": 0.64,
+        "15min": 0.59,
         "cores": 0
       },
       "disks": [
@@ -190,7 +190,7 @@
         {
           "mount": "/mnt/pve/backup/proxmox",
           "device": "/mnt/pve/backup/proxmox",
-          "size_gb": 3615.3,
+          "size_gb": 3615.2,
           "used_gb": 517.9,
           "free_gb": 3097.4,
           "percent": 14.3
@@ -198,25 +198,25 @@
         {
           "mount": "/mnt/pve/trunas",
           "device": "/mnt/pve/trunas",
-          "size_gb": 3117.2,
+          "size_gb": 3117.1,
           "used_gb": 19.7,
           "free_gb": 3097.4,
           "percent": 0.6
         }
       ],
       "disk_io": {
-        "read_kib": 81.1,
-        "write_kib": 584.5
+        "read_kib": 240.0,
+        "write_kib": 1771.3
       },
       "temperature_c": 20.0,
       "network": {
         "nic0": {
-          "recv_kbps": 1827.2,
-          "sent_kbps": 2025.0
+          "recv_kbps": 1260.4,
+          "sent_kbps": 290.1
         },
         "vmbr0": {
-          "recv_kbps": 12.3,
-          "sent_kbps": 180.7
+          "recv_kbps": 12.5,
+          "sent_kbps": 74.5
         },
         "wlp2s0": {
           "recv_kbps": 0,
@@ -229,7 +229,7 @@
         "sleeping": 207,
         "threads": 0
       },
-      "uptime": "26d 15:29",
+      "uptime": "26d 16:29",
       "containers": [
         {
           "name": "services vm (VM 100)",
@@ -289,8 +289,8 @@
           "device": "/dev/mapper/ubuntu--vg-ubuntu--lv",
           "size_gb": 61.2,
           "used_gb": 52.7,
-          "free_gb": 5.8,
-          "percent": 86.2
+          "free_gb": 5.9,
+          "percent": 86.1
         }
       ],
       "disk_io": {
@@ -309,99 +309,99 @@
       "containers": [
         {
           "name": "politicosaas postgres 1",
-          "status": "Up 11 hours (healthy)"
+          "status": "Up 12 hours (healthy)"
         },
         {
           "name": "subscription bot",
-          "status": "Up 11 hours (healthy)"
+          "status": "Up 12 hours (healthy)"
         },
         {
           "name": "kavita",
-          "status": "Up 11 hours"
+          "status": "Up 12 hours"
         },
         {
           "name": "cve alertmanager",
-          "status": "Up 11 hours"
+          "status": "Up 12 hours"
         },
         {
           "name": "changedetection browser sockpuppet chrome 1",
-          "status": "Up 11 hours"
+          "status": "Up 12 hours"
         },
         {
           "name": "cve prometheus",
-          "status": "Up 5 hours"
+          "status": "Up 6 hours"
         },
         {
           "name": "nginx pm",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         },
         {
           "name": "cve grafana",
-          "status": "Up 5 hours"
+          "status": "Up 6 hours"
         },
         {
           "name": "wud",
-          "status": "Up 12 hours (healthy)"
+          "status": "Up 13 hours (healthy)"
         },
         {
           "name": "pve exporter",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         },
         {
           "name": "duckdns",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         },
         {
           "name": "changedetection",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         },
         {
           "name": "uptime kuma",
-          "status": "Up 12 hours (healthy)"
+          "status": "Up 13 hours (healthy)"
         },
         {
           "name": "gallery backend",
-          "status": "Up 11 hours (healthy)"
+          "status": "Up 12 hours (healthy)"
         },
         {
           "name": "cadvisor",
-          "status": "Up 12 hours (healthy)"
+          "status": "Up 13 hours (healthy)"
         },
         {
           "name": "gallery frontend",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         },
         {
           "name": "gallery worker",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         },
         {
           "name": "gallery postgres",
-          "status": "Up 11 hours (healthy)"
+          "status": "Up 12 hours (healthy)"
         },
         {
           "name": "gallery redis",
-          "status": "Up 12 hours (healthy)"
+          "status": "Up 13 hours (healthy)"
         },
         {
           "name": "politicosaas app 1",
-          "status": "Up 11 hours"
+          "status": "Up 12 hours"
         },
         {
           "name": "politicosaas meilisearch 1",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         },
         {
           "name": "wallos",
-          "status": "Up 12 hours (healthy)"
+          "status": "Up 13 hours (healthy)"
         },
         {
           "name": "Dashy",
-          "status": "Up 12 hours (healthy)"
+          "status": "Up 13 hours (healthy)"
         },
         {
           "name": "cve report",
-          "status": "Up 12 hours"
+          "status": "Up 13 hours"
         }
       ],
       "container_count": 24,
@@ -410,22 +410,22 @@
     "VM200": {
       "role": "vm",
       "cpu": {
-        "total": 1.2,
+        "total": 1.7,
         "user": 0.3,
-        "system": 0.3,
+        "system": 0.8,
         "iowait": 0,
-        "idle": 98.8
+        "idle": 98.3
       },
       "status": "ok",
       "percpu": [
         1.7,
-        0.7
+        1.0
       ],
       "ram": {
-        "used_gb": 0.57,
+        "used_gb": 0.56,
         "total_gb": 1.92,
-        "percent": 29.4,
-        "available_gb": 1.26
+        "percent": 29.1,
+        "available_gb": 1.27
       },
       "swap": {
         "used_mb": 99.8,
@@ -433,9 +433,9 @@
         "percent": 5.3
       },
       "load": {
-        "1min": 0.03,
-        "5min": 0.04,
-        "15min": 0.01,
+        "1min": 0.15,
+        "5min": 0.06,
+        "15min": 0.02,
         "cores": 2
       },
       "disks": [
@@ -458,37 +458,37 @@
       ],
       "disk_io": {
         "read_kib": 0.0,
-        "write_kib": 0.0
+        "write_kib": 22.5
       },
       "temperature_c": null,
       "network": {
         "docker0": {
           "recv_kbps": 1.7,
-          "sent_kbps": 1.8
+          "sent_kbps": 2.1
         },
         "ens18": {
-          "recv_kbps": 929.1,
-          "sent_kbps": 974.6
+          "recv_kbps": 104.5,
+          "sent_kbps": 104.3
         },
         "veth0d1e0a9": {
-          "recv_kbps": 947.9,
-          "sent_kbps": 918.5
+          "recv_kbps": 98.2,
+          "sent_kbps": 94.3
         },
         "veth1b47969": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "veth3b6d88a": {
-          "recv_kbps": 1.9,
+          "recv_kbps": 1.8,
           "sent_kbps": 1.8
         },
         "veth4ebc912": {
-          "recv_kbps": 0.8,
+          "recv_kbps": 0.7,
           "sent_kbps": 0.4
         },
         "veth9586ccc": {
-          "recv_kbps": 0,
-          "sent_kbps": 0
+          "recv_kbps": 0.2,
+          "sent_kbps": 0.2
         },
         "vetha23178c": {
           "recv_kbps": 0,
@@ -501,7 +501,7 @@
         "sleeping": 70,
         "threads": 0
       },
-      "uptime": "26d 15:21",
+      "uptime": "26d 16:21",
       "containers": [
         {
           "name": "glances",
@@ -522,24 +522,24 @@
     "VM400": {
       "role": "vm",
       "cpu": {
-        "total": 1.7,
-        "user": 1.1,
+        "total": 1.6,
+        "user": 0.9,
         "system": 0.4,
         "iowait": 0,
-        "idle": 98.3
+        "idle": 98.4
       },
       "status": "ok",
       "percpu": [
-        1.0,
+        2.0,
         3.0,
         1.0,
-        2.0
+        0.7
       ],
       "ram": {
-        "used_gb": 0.9,
+        "used_gb": 0.98,
         "total_gb": 3.82,
-        "percent": 23.4,
-        "available_gb": 2.83
+        "percent": 25.5,
+        "available_gb": 2.75
       },
       "swap": {
         "used_mb": 589.5,
@@ -547,9 +547,9 @@
         "percent": 31.2
       },
       "load": {
-        "1min": 0.18,
-        "5min": 0.24,
-        "15min": 0.15,
+        "1min": 0.28,
+        "5min": 0.21,
+        "15min": 0.13,
         "cores": 4
       },
       "disks": [
@@ -566,31 +566,31 @@
           "device": "/dev/mapper/ubuntu--vg-ubuntu--lv",
           "size_gb": 45.4,
           "used_gb": 13.4,
-          "free_gb": 30.1,
+          "free_gb": 30.0,
           "percent": 29.4
         }
       ],
       "disk_io": {
         "read_kib": 0.0,
-        "write_kib": 5.8
+        "write_kib": 38.9
       },
       "temperature_c": null,
       "network": {
         "docker0": {
-          "recv_kbps": 0,
-          "sent_kbps": 0
+          "recv_kbps": 0.1,
+          "sent_kbps": 0.2
         },
         "ens18": {
-          "recv_kbps": 26.0,
-          "sent_kbps": 856.9
+          "recv_kbps": 14.0,
+          "sent_kbps": 848.3
         },
         "veth83ee374": {
-          "recv_kbps": 0,
-          "sent_kbps": 0
+          "recv_kbps": 0.2,
+          "sent_kbps": 0.2
         },
         "veth93ec99f": {
-          "recv_kbps": 102.5,
-          "sent_kbps": 6.6
+          "recv_kbps": 94.2,
+          "sent_kbps": 5.7
         },
         "vethaa810e1": {
           "recv_kbps": 0,
@@ -603,7 +603,7 @@
         "sleeping": 395,
         "threads": 0
       },
-      "uptime": "26d 15:21",
+      "uptime": "26d 16:21",
       "containers": [
         {
           "name": "azuracast",
@@ -641,45 +641,45 @@
     "is_online": true,
     "is_live": false,
     "now_playing": {
-      "title": "Time Tough",
-      "artist": "Toots and the Maytals",
-      "album": "The Very Best Of",
-      "genre": "Reggae",
-      "art": "https://dublincalling.duckdns.org/api/station/dublincalling/art/f5461dfbb032747185bb3426-1785426575.jpg",
-      "duration": 265,
-      "elapsed": 144
+      "title": "John Peel 010717 128K",
+      "artist": "Niag",
+      "album": "",
+      "genre": "Blues",
+      "art": "https://dublincalling.duckdns.org/api/station/dublincalling/art/2eeeb05c530e3bab26ad539a",
+      "duration": 7208,
+      "elapsed": 3075
     },
     "playing_next": {
-      "title": "The Conqueror",
-      "artist": "Bunny Wailer"
+      "title": "Don't Trouble Trouble",
+      "artist": "Toots & The Maytals"
     },
     "listeners": 0,
     "listen_url": "https://dublincalling.duckdns.org/listen/dublincalling/radio.mp3",
     "history": [
       {
-        "title": "Experts say exploiting Anthropic s Fable isn t how",
+        "title": "Poultry farming leads to 100-fold increase in food",
         "artist": "",
-        "played_at": 1797055855
+        "played_at": 1797056505
       },
       {
-        "title": "My Baby's Gone",
-        "artist": "The Pogues",
-        "played_at": 1797055713
-      },
-      {
-        "title": "Tommy Tiernan announces  World Tour of Counties  f",
+        "title": "Titular da Argentina elogia árbitros da Copa   Exc",
         "artist": "",
-        "played_at": 1797055704
+        "played_at": 1797056494
       },
       {
-        "title": "The Pentagon s Space Development Agency hasn t mov",
-        "artist": "",
-        "played_at": 1797055696
+        "title": "Loneliness Is a Gun (john peel session, april 1988)",
+        "artist": "The House of Love",
+        "played_at": 1797056344
       },
       {
-        "title": "Pet Eunuch",
-        "artist": "Clinic",
-        "played_at": 1797055570
+        "title": "The Conqueror",
+        "artist": "Bunny Wailer",
+        "played_at": 1797056131
+      },
+      {
+        "title": "Time Tough",
+        "artist": "Toots and the Maytals",
+        "played_at": 1797055865
       }
     ]
   }
