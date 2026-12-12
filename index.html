@@ -1592,7 +1592,8 @@ function paintMetrics() {
   if (visits !== null) parts.push(`👁 ${visits.toLocaleString()} visits`);
   if (interactions !== null) parts.push(`⚡ ${interactions.toLocaleString()} interactions`);
   if (radioListeners > 0) parts.push(`🎧 ${radioListeners.toLocaleString()} listening`);
-  parts.push(`this browser ${myVisits().toLocaleString()}`);
+  const mine = myVisits();
+  if (mine > 0) parts.push(`this browser ${mine.toLocaleString()}`);   // storage bloqueado => omite
   el.textContent = parts.join(' · ');       // nunca escreve NaN
 }
 
