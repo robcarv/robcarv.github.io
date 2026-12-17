@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-17 01:12",
+  "updated": "2026-12-17 02:12",
   "status": "ok",
   "nodes": {
     "TrueNAS": {
       "role": "storage",
       "cpu": {
-        "total": 13.8,
-        "user": 7.2,
-        "system": 5.3,
-        "iowait": 0.7,
-        "idle": 86.2
+        "total": 8.4,
+        "user": 3.8,
+        "system": 3.4,
+        "iowait": 1.1,
+        "idle": 91.6
       },
       "status": "ok",
       "percpu": [],
       "ram": {
-        "used_gb": 7.09,
+        "used_gb": 7.85,
         "total_gb": 15.39,
-        "percent": 46.1,
-        "available_gb": 8.29
+        "percent": 51.1,
+        "available_gb": 7.53
       },
       "swap": {
         "used_mb": 0,
@@ -25,32 +25,32 @@
         "percent": 0
       },
       "load": {
-        "1min": 0.62,
-        "5min": 0.77,
-        "15min": 0.87,
+        "1min": 0.63,
+        "5min": 4.22,
+        "15min": 3.71,
         "cores": 0
       },
       "disks": [
         {
           "mount": "/",
           "device": "/",
-          "size_gb": 2967.7,
+          "size_gb": 2971.3,
           "used_gb": 10.4,
-          "free_gb": 2957.3,
+          "free_gb": 2960.9,
           "percent": 0.4
         },
         {
           "mount": "/var/lib/netdata",
           "device": "/var/lib/netdata",
-          "size_gb": 4867.7,
-          "used_gb": 1910.4,
-          "free_gb": 2957.3,
-          "percent": 39.2
+          "size_gb": 4863.9,
+          "used_gb": 1903.0,
+          "free_gb": 2960.9,
+          "percent": 39.1
         }
       ],
       "disk_io": {
-        "read_kib": 3154.6,
-        "write_kib": 2636.0
+        "read_kib": 2693.9,
+        "write_kib": 1998.0
       },
       "temperature_c": 27.8,
       "network": {
@@ -59,64 +59,64 @@
           "sent_kbps": 0
         },
         "enp1s0": {
-          "recv_kbps": 9333.6,
-          "sent_kbps": 26765.1
+          "recv_kbps": 83.1,
+          "sent_kbps": 54.0
         },
         "enp2s0": {
-          "recv_kbps": 610.7,
-          "sent_kbps": 0.2
+          "recv_kbps": 6.4,
+          "sent_kbps": 0.1
         },
         "tailscale0": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "veth3682f3b": {
-          "recv_kbps": 0.1,
-          "sent_kbps": 0.1
+          "recv_kbps": 0.3,
+          "sent_kbps": 0.3
         },
         "veth49f8fac": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "veth5c72652": {
-          "recv_kbps": 0,
-          "sent_kbps": 0
+          "recv_kbps": 0.1,
+          "sent_kbps": 0.1
         },
         "veth6217f0b": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "veth68e6c6e": {
-          "recv_kbps": 31.2,
-          "sent_kbps": 2.3
+          "recv_kbps": 33.2,
+          "sent_kbps": 1.7
         },
         "veth7299212": {
-          "recv_kbps": 0.3,
-          "sent_kbps": 0.2
+          "recv_kbps": 0.5,
+          "sent_kbps": 0.5
         },
         "veth8216111": {
-          "recv_kbps": 0.2,
-          "sent_kbps": 0.2
+          "recv_kbps": 0.3,
+          "sent_kbps": 0.4
         },
         "veth82bba96": {
           "recv_kbps": 0.3,
           "sent_kbps": 0.3
         },
         "veth833b0e8": {
-          "recv_kbps": 3.9,
-          "sent_kbps": 2.3
+          "recv_kbps": 5.4,
+          "sent_kbps": 3.5
         },
         "veth8edb4cd": {
-          "recv_kbps": 15.5,
-          "sent_kbps": 72.1
+          "recv_kbps": 14.6,
+          "sent_kbps": 74.0
         },
         "veth8ffcbe4": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "vetha25e28a": {
-          "recv_kbps": 6.7,
-          "sent_kbps": 27.8
+          "recv_kbps": 6.8,
+          "sent_kbps": 27.9
         },
         "vetha8b9cb5": {
           "recv_kbps": 0.3,
@@ -131,8 +131,8 @@
           "sent_kbps": 0
         },
         "vethe59f893": {
-          "recv_kbps": 27.8,
-          "sent_kbps": 6.7
+          "recv_kbps": 27.9,
+          "sent_kbps": 6.8
         },
         "vethed275da": {
           "recv_kbps": 0,
@@ -144,12 +144,12 @@
         }
       },
       "processes": {
-        "total": 356,
+        "total": 348,
         "running": 1,
-        "sleeping": 355,
+        "sleeping": 347,
         "threads": 0
       },
-      "uptime": "5d 14:00",
+      "uptime": "5d 15:00",
       "containers": [],
       "container_count": 0,
       "services": "TrueNAS SCALE — Storage (NVMe pool)"
@@ -157,19 +157,19 @@
     "Proxmox": {
       "role": "hypervisor",
       "cpu": {
-        "total": 3.2,
+        "total": 2.1,
         "user": 0.1,
-        "system": 0.6,
+        "system": 0.4,
         "iowait": 0.0,
-        "idle": 96.8
+        "idle": 97.9
       },
       "status": "ok",
       "percpu": [],
       "ram": {
         "used_gb": 15.68,
         "total_gb": 27.15,
-        "percent": 57.7,
-        "available_gb": 11.02
+        "percent": 57.8,
+        "available_gb": 11.01
       },
       "swap": {
         "used_mb": 21.8,
@@ -177,9 +177,9 @@
         "percent": 0.3
       },
       "load": {
-        "1min": 0.37,
-        "5min": 0.84,
-        "15min": 0.96,
+        "1min": 0.73,
+        "5min": 1.55,
+        "15min": 1.31,
         "cores": 0
       },
       "disks": [
@@ -194,33 +194,33 @@
         {
           "mount": "/mnt/pve/backup/proxmox",
           "device": "/mnt/pve/backup/proxmox",
-          "size_gb": 3479.4,
-          "used_gb": 522.0,
-          "free_gb": 2957.4,
-          "percent": 15.0
+          "size_gb": 3485.7,
+          "used_gb": 524.7,
+          "free_gb": 2960.9,
+          "percent": 15.1
         },
         {
           "mount": "/mnt/pve/trunas",
           "device": "/mnt/pve/trunas",
-          "size_gb": 2977.1,
+          "size_gb": 2980.7,
           "used_gb": 19.7,
-          "free_gb": 2957.4,
+          "free_gb": 2960.9,
           "percent": 0.7
         }
       ],
       "disk_io": {
-        "read_kib": 149.4,
-        "write_kib": 751.9
+        "read_kib": 12.8,
+        "write_kib": 599.0
       },
       "temperature_c": 20.0,
       "network": {
         "nic0": {
-          "recv_kbps": 27238.0,
-          "sent_kbps": 22261.7
+          "recv_kbps": 93.1,
+          "sent_kbps": 325.0
         },
         "vmbr0": {
-          "recv_kbps": 15.9,
-          "sent_kbps": 174.7
+          "recv_kbps": 11.6,
+          "sent_kbps": 171.6
         },
         "wlp2s0": {
           "recv_kbps": 0,
@@ -233,7 +233,7 @@
         "sleeping": 207,
         "threads": 0
       },
-      "uptime": "31d 10:28",
+      "uptime": "31d 11:28",
       "containers": [
         {
           "name": "services vm (VM 100)",
@@ -262,34 +262,34 @@
     "VM100": {
       "role": "vm",
       "cpu": {
-        "total": 16.8,
-        "user": 14.1,
+        "total": 15.9,
+        "user": 13.2,
         "system": 1.8,
         "iowait": 0.2,
-        "idle": 83.2
+        "idle": 84.1
       },
       "status": "ok",
       "percpu": [
-        12.0,
-        17.8,
-        14.8,
-        22.7
+        21.1,
+        19.3,
+        7.9,
+        16.0
       ],
       "ram": {
-        "used_gb": 2.4,
+        "used_gb": 2.32,
         "total_gb": 7.76,
-        "percent": 30.9,
-        "available_gb": 5.16
+        "percent": 30.0,
+        "available_gb": 5.23
       },
       "swap": {
-        "used_mb": 283.5,
+        "used_mb": 283.2,
         "total_mb": 1888.0,
         "percent": 15.0
       },
       "load": {
-        "1min": 0.06,
-        "5min": 0.44,
-        "15min": 0.5,
+        "1min": 0.1,
+        "5min": 0.16,
+        "15min": 0.11,
         "cores": 4
       },
       "disks": [
@@ -319,8 +319,8 @@
         }
       ],
       "disk_io": {
-        "read_kib": 20.6,
-        "write_kib": 956.1
+        "read_kib": 0.0,
+        "write_kib": 964.7
       },
       "temperature_c": null,
       "network": {
@@ -329,8 +329,8 @@
           "sent_kbps": 0
         },
         "ens18": {
-          "recv_kbps": 7383.0,
-          "sent_kbps": 29664.4
+          "recv_kbps": 6042.9,
+          "sent_kbps": 126.9
         },
         "veth0cbde35": {
           "recv_kbps": 0,
@@ -353,8 +353,8 @@
           "sent_kbps": 0
         },
         "veth7c10cde": {
-          "recv_kbps": 1.5,
-          "sent_kbps": 1.7
+          "recv_kbps": 1.6,
+          "sent_kbps": 1.9
         },
         "veth80517f9": {
           "recv_kbps": 0,
@@ -365,8 +365,8 @@
           "sent_kbps": 0
         },
         "vethb20a67b": {
-          "recv_kbps": 10.4,
-          "sent_kbps": 5.2
+          "recv_kbps": 20.8,
+          "sent_kbps": 10.5
         },
         "vethb51dcb5": {
           "recv_kbps": 0.9,
@@ -385,8 +385,8 @@
           "sent_kbps": 0
         },
         "vethe7b76ca": {
-          "recv_kbps": 3.3,
-          "sent_kbps": 2.3
+          "recv_kbps": 3.5,
+          "sent_kbps": 2.8
         },
         "vethe931087": {
           "recv_kbps": 0,
@@ -394,68 +394,68 @@
         }
       },
       "processes": {
-        "total": 214,
+        "total": 209,
         "running": 1,
-        "sleeping": 212,
+        "sleeping": 207,
         "threads": 0
       },
-      "uptime": "1d 11:32",
+      "uptime": "1d 12:32",
       "containers": [
         {
           "name": "wud",
-          "status": "Up 36 hours (healthy)"
+          "status": "Up 37 hours (healthy)"
         },
         {
           "name": "duckdns",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "changedetection",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "nginx pm",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "changedetection browser sockpuppet chrome 1",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "kavita",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "subscription bot",
-          "status": "Up 36 hours (healthy)"
+          "status": "Up 37 hours (healthy)"
         },
         {
           "name": "gallery backend",
-          "status": "Up 36 hours (healthy)"
+          "status": "Up 37 hours (healthy)"
         },
         {
           "name": "gallery frontend",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "gallery worker",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "gallery postgres",
-          "status": "Up 36 hours (healthy)"
+          "status": "Up 37 hours (healthy)"
         },
         {
           "name": "gallery redis",
-          "status": "Up 36 hours (healthy)"
+          "status": "Up 37 hours (healthy)"
         },
         {
           "name": "cve report",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         },
         {
           "name": "portainer",
-          "status": "Up 36 hours"
+          "status": "Up 37 hours"
         }
       ],
       "container_count": 14,
@@ -464,22 +464,22 @@
     "VM200": {
       "role": "vm",
       "cpu": {
-        "total": 0.8,
+        "total": 1.2,
         "user": 0.2,
-        "system": 0.3,
+        "system": 0.5,
         "iowait": 0,
-        "idle": 99.2
+        "idle": 98.8
       },
       "status": "ok",
       "percpu": [
-        0.7,
-        0.7
+        1.0,
+        1.0
       ],
       "ram": {
-        "used_gb": 0.61,
+        "used_gb": 0.62,
         "total_gb": 1.92,
-        "percent": 31.7,
-        "available_gb": 1.23
+        "percent": 32.1,
+        "available_gb": 1.22
       },
       "swap": {
         "used_mb": 34.5,
@@ -487,7 +487,7 @@
         "percent": 1.8
       },
       "load": {
-        "1min": 0.07,
+        "1min": 0,
         "5min": 0.02,
         "15min": 0,
         "cores": 2
@@ -512,33 +512,33 @@
       ],
       "disk_io": {
         "read_kib": 0.0,
-        "write_kib": 20.7
+        "write_kib": 22.3
       },
       "temperature_c": null,
       "network": {
         "docker0": {
-          "recv_kbps": 0.4,
-          "sent_kbps": 0.8
+          "recv_kbps": 1.2,
+          "sent_kbps": 1.1
         },
         "ens18": {
-          "recv_kbps": 11.0,
-          "sent_kbps": 3.4
+          "recv_kbps": 27.8,
+          "sent_kbps": 23.1
         },
         "veth0d1e0a9": {
-          "recv_kbps": 0.4,
-          "sent_kbps": 0.3
+          "recv_kbps": 19.0,
+          "sent_kbps": 18.5
         },
         "veth1b47969": {
-          "recv_kbps": 0.1,
-          "sent_kbps": 0.3
+          "recv_kbps": 0,
+          "sent_kbps": 0
         },
         "veth3b6d88a": {
-          "recv_kbps": 0.4,
-          "sent_kbps": 0.4
+          "recv_kbps": 1.4,
+          "sent_kbps": 1.1
         },
         "veth4ebc912": {
-          "recv_kbps": 0.7,
-          "sent_kbps": 0.4
+          "recv_kbps": 0.8,
+          "sent_kbps": 0.5
         },
         "veth9586ccc": {
           "recv_kbps": 0,
@@ -555,11 +555,11 @@
         "sleeping": 74,
         "threads": 0
       },
-      "uptime": "31d 10:21",
+      "uptime": "31d 11:21",
       "containers": [
         {
           "name": "glances",
-          "status": "Up 38 hours (healthy)"
+          "status": "Up 39 hours (healthy)"
         },
         {
           "name": "watchtower",
@@ -576,24 +576,24 @@
     "VM400": {
       "role": "vm",
       "cpu": {
-        "total": 1.4,
+        "total": 1.7,
         "user": 0.9,
         "system": 0.4,
         "iowait": 0,
-        "idle": 98.6
+        "idle": 98.3
       },
       "status": "ok",
       "percpu": [
-        3.3,
         1.3,
-        0.3,
-        0.3
+        0.7,
+        3.0,
+        2.3
       ],
       "ram": {
-        "used_gb": 1.5,
+        "used_gb": 1.47,
         "total_gb": 3.82,
-        "percent": 39.3,
-        "available_gb": 2.26
+        "percent": 38.4,
+        "available_gb": 2.29
       },
       "swap": {
         "used_mb": 64,
@@ -601,9 +601,9 @@
         "percent": 3.4
       },
       "load": {
-        "1min": 0.14,
-        "5min": 0.07,
-        "15min": 0.07,
+        "1min": 0.09,
+        "5min": 0.09,
+        "15min": 0.09,
         "cores": 4
       },
       "disks": [
@@ -626,7 +626,7 @@
       ],
       "disk_io": {
         "read_kib": 0.0,
-        "write_kib": 35.5
+        "write_kib": 8.0
       },
       "temperature_c": null,
       "network": {
@@ -635,12 +635,12 @@
           "sent_kbps": 0
         },
         "ens18": {
-          "recv_kbps": 7.5,
-          "sent_kbps": 0.2
+          "recv_kbps": 19.5,
+          "sent_kbps": 7.3
         },
         "veth5a4a036": {
-          "recv_kbps": 0,
-          "sent_kbps": 0
+          "recv_kbps": 4.1,
+          "sent_kbps": 1.2
         },
         "veth83ee374": {
           "recv_kbps": 0,
@@ -652,20 +652,20 @@
         }
       },
       "processes": {
-        "total": 405,
+        "total": 406,
         "running": 1,
-        "sleeping": 404,
+        "sleeping": 405,
         "threads": 0
       },
-      "uptime": "31d 10:21",
+      "uptime": "31d 11:21",
       "containers": [
         {
           "name": "azuracast",
-          "status": "Up 38 hours"
+          "status": "Up 39 hours"
         },
         {
           "name": "glances",
-          "status": "Up 38 hours (healthy)"
+          "status": "Up 39 hours (healthy)"
         },
         {
           "name": "azuracast updater",
@@ -682,19 +682,19 @@
     "rasp4": {
       "role": "edge",
       "cpu": {
-        "total": 4.8,
-        "user": 2.0,
-        "system": 2.2,
-        "iowait": 0.4,
-        "idle": 95.2
+        "total": 7.3,
+        "user": 4.5,
+        "system": 2.6,
+        "iowait": 0.1,
+        "idle": 92.7
       },
       "status": "ok",
       "percpu": [],
       "ram": {
-        "used_gb": 1.12,
+        "used_gb": 1.13,
         "total_gb": 7.64,
-        "percent": 14.7,
-        "available_gb": 5.91
+        "percent": 14.8,
+        "available_gb": 5.9
       },
       "swap": {
         "used_mb": 0,
@@ -702,9 +702,9 @@
         "percent": 0.0
       },
       "load": {
-        "1min": 0.22,
-        "5min": 0.34,
-        "15min": 0.26,
+        "1min": 0.4,
+        "5min": 0.23,
+        "15min": 0.19,
         "cores": 0
       },
       "disks": [
@@ -720,35 +720,35 @@
           "mount": "/mnt/homedata",
           "device": "/mnt/homedata",
           "size_gb": 869.2,
-          "used_gb": 6.9,
-          "free_gb": 862.3,
+          "used_gb": 7.0,
+          "free_gb": 862.2,
           "percent": 0.8
         }
       ],
       "disk_io": {
         "read_kib": 0.0,
-        "write_kib": 21.6
+        "write_kib": 25.3
       },
-      "temperature_c": 34.7,
+      "temperature_c": 34.2,
       "network": {
         "docker0": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "eth0": {
-          "recv_kbps": 370.8,
-          "sent_kbps": 20.6
+          "recv_kbps": 919.2,
+          "sent_kbps": 33.3
         },
         "vethbb39ad5": {
-          "recv_kbps": 7.5,
-          "sent_kbps": 90.5
+          "recv_kbps": 10.1,
+          "sent_kbps": 318.8
         },
         "vethf9a50c1": {
           "recv_kbps": 0,
           "sent_kbps": 0
         },
         "wlan0": {
-          "recv_kbps": 1.3,
+          "recv_kbps": 1.8,
           "sent_kbps": 0
         }
       },
@@ -758,11 +758,11 @@
         "sleeping": 160,
         "threads": 0
       },
-      "uptime": "4d 03:50",
+      "uptime": "4d 04:50",
       "containers": [
         {
           "name": "wallos",
-          "status": "Up 38 hours (healthy)"
+          "status": "Up 39 hours (healthy)"
         },
         {
           "name": "json exporter",
@@ -817,45 +817,45 @@
     "is_online": true,
     "is_live": false,
     "now_playing": {
-      "title": "John Peel 2003-09-25",
-      "artist": "John Peel (R1)",
-      "album": "from RA",
-      "genre": "",
-      "art": "https://dublincalling.duckdns.org/api/station/dublincalling/art/aec0be09e3abfa6e897d3b30",
-      "duration": 7082,
-      "elapsed": 4783
+      "title": "Girls & Boys",
+      "artist": "Viagra Boys",
+      "album": "Welfare Jazz",
+      "genre": "Alternative / Rock",
+      "art": "https://dublincalling.duckdns.org/api/station/dublincalling/art/285afdc0db09325bde142f09-1785460141.jpg",
+      "duration": 279,
+      "elapsed": 64
     },
     "playing_next": {
-      "title": "Monkey Man",
-      "artist": "Toots & the Maytals"
+      "title": "Danger Will Robinson Danger",
+      "artist": "Boom Bip & Dose One"
     },
     "listeners": 0,
     "listen_url": "https://dublincalling.duckdns.org/listen/dublincalling/radio.mp3",
     "history": [
       {
-        "title": "I Love The Way You Walk",
-        "artist": "Delroy Wilson",
-        "played_at": 1797465070
+        "title": "Freedom Sounds",
+        "artist": "Skatalites (The)",
+        "played_at": 1797473134
       },
       {
-        "title": "Did the media fall short in its reporting on Graha",
+        "title": "Justiça suspende multa de quase R  88 milhões apli",
         "artist": "",
-        "played_at": 1797465060
+        "played_at": 1797473106
       },
       {
-        "title": "The Only Moment We Were Alone",
-        "artist": "Explosions in the Sky",
-        "played_at": 1797464465
+        "title": "AI arms race in line for a reckoning after OpenAI",
+        "artist": "",
+        "played_at": 1797473095
       },
       {
-        "title": "Here (Peel Session 1)",
-        "artist": "Pavement",
-        "played_at": 1797464240
+        "title": "DIIV Announce New A  G  Cook-Produced Album ZIRP",
+        "artist": "",
+        "played_at": 1797473085
       },
       {
-        "title": "It Was Written Down",
-        "artist": "Toots and the Maytals",
-        "played_at": 1797464024
+        "title": "One fallen power line exposed a growing AI data ce",
+        "artist": "",
+        "played_at": 1797473069
       }
     ]
   }
