@@ -12,9 +12,10 @@
 | Repo | Descricao | Visibilidade |
 |------|-----------|--------------|
 | [robcarv.github.io](https://github.com/robcarv/robcarv.github.io) | Este portfolio (HTML estatico, GitHub Pages) | Publico |
-| [news_colletector](https://github.com/robcarv/news_colletector) | NewsBot — coletor RSS + TTS (Edge-TTS) + Telegram + portfolio (branch v4) | Publico |
+| `news_colletector` | NewsBot — coletor RSS + TTS (Edge-TTS) + Telegram + portfolio (branch v4) | Privado |
 | [azura-cast-customizations](https://github.com/robcarv/azura-cast-customizations) | Customizacoes da radio Dublin Calling (CSS/JS branding) | Publico |
-| [dashy-homelab](https://github.com/robcarv/dashy-homelab) | Config do dashboard Dashy do homelab | Publico |
+| [dashy-homelab](https://github.com/robcarv/dashy-homelab) | Dashboard Dashy do homelab (doc) | Publico |
+| [Dashy](https://github.com/robcarv/Dashy) | Icones e docs do Dashy | Publico |
 | [homelab-docs](https://github.com/robcarv/homelab-docs) | Documentacao central do homelab (credenciais, servicos, planos) | Privado |
 | [backup_raspberry](https://github.com/robcarv/backup_raspberry) | Gallery Downloader v4 (Go/Gin + React, 6 containers) — branch mangadownloader-v4 | Privado |
 
@@ -30,7 +31,7 @@ robcarv.github.io/
   index-pt.html        # Página principal (PT-BR)
   homelab.html         # Dashboard: Architecture overview + gauges por node (Netdata)
   homelab-pt.html      # Dashboard (PT-BR)
-  health.json          # 5 nodes (TrueNAS/Proxmox/VM100/VM200/VM400) + arch + radio
+  health.json          # 6 nodes (TrueNAS/Proxmox/VM100/VM200/VM400/rasp4) + arch + radio
   news.json            # Feed de notícias c/ campo audio por artigo
   audio/               # MP3s per-article (~15 por run) — servidos pelo GitHub Pages
   experience.json      # Experiência profissional (editável manualmente)
