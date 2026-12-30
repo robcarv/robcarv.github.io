@@ -106,6 +106,27 @@ a.ext:hover{text-decoration:underline}
 .pop-sim{margin-top:.6rem;font-size:.68rem;color:var(--muted)}
 .pop-sim a{color:#a5b4fc;text-decoration:none}.pop-sim a:hover{text-decoration:underline}
 @media(max-width:820px){.now-card{grid-template-columns:1fr}.now-art{width:100%;height:auto;aspect-ratio:1/1}.container{padding:0 1rem}.card-value{font-size:1.4rem}#artist-pop{width:280px}}
+
+/* EVENTS IN IRELAND — agenda from radio_gigs.json */
+.gig-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.gig-filter{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:99px;font-size:.72rem;cursor:pointer;transition:all .2s}
+.gig-filter:hover{border-color:var(--accent);color:#fff}
+.gig-filter.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.gig-day{margin-bottom:1.25rem}
+.gig-day-head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.55rem;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
+.gig-day-name{font-size:.82rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.08em}
+.gig-day-sub{font-size:.7rem;color:var(--muted)}
+.gig-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.5rem}
+.gig-row{display:flex;align-items:center;gap:.7rem;padding:.62rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
+.gig-row:hover{border-color:var(--accent);transform:translateY(-1px)}
+.gig-time{flex:none;font-size:.72rem;font-weight:800;color:var(--accent);min-width:42px}
+.gig-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.gig-title{font-size:.82rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gig-sub{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gig-tag{flex:none;font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border:1px solid rgba(99,102,241,.5);border-radius:99px;padding:3px 7px}
+.gig-arrow{flex:none;color:var(--muted);font-size:.8rem;transition:color .15s}
+.gig-row:hover .gig-arrow{color:var(--accent)}
+@media(max-width:820px){.gig-rows{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -166,6 +187,13 @@ a.ext:hover{text-decoration:underline}
   <section class="pi-section">
     <div class="pi-header"><h2>Top Artists</h2><span class="pi-meta">from logged history</span></div>
     <div class="card" style="padding:.4rem .75rem" id="top-artists"><div class="loading">Loading artists...</div></div>
+  </section>
+
+  <!-- Events in Ireland -->
+  <section class="pi-section" id="events">
+    <div class="pi-header"><h2>🎪 Events in Ireland</h2><span class="pi-meta" id="gigs-meta"></span></div>
+    <div class="gig-filters" id="gig-filters"></div>
+    <div id="gig-list"><div class="loading">Loading events...</div></div>
   </section>
 
 </div>
@@ -518,6 +546,51 @@ AUDIO.addEventListener('play', syncPlayBtns);
 AUDIO.addEventListener('pause', syncPlayBtns);
 
 // ============================================================
+// EVENTS IN IRELAND — agenda from radio_gigs.json
+// ============================================================
+let allGigs = null, gigFilter = 'All';
+const GIG_SRC = {eventbrite:'Eventbrite','eventbrite-concerts':'Eventbrite',whelans:"Whelan's",grandsocial:'Grand Social',workmans:'Workmans',cobblestone:'Cobblestone','3olympia':'3Olympia',sugarclub:'Sugar Club',buttonfactory:'Button Factory',vicarstreet:'Vicar Street'};
+const gigSrcLabel = it => GIG_SRC[it.source] || it.source || 'Other';
+const gigDayLabel = (date, today, tomorrow) => {
+  if (date === today) return 'Today';
+  if (date === tomorrow) return 'Tomorrow';
+  try { return new Date(date + 'T12:00:00').toLocaleDateString('en-IE', {weekday:'short', day:'numeric', month:'short'}); }
+  catch(e) { return date; }
+};
+async function loadGigs() {
+  const g = await loadJSON('radio_gigs.json');
+  allGigs = (g?.items || []).slice().sort((a,b) => ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')));
+  const meta = document.getElementById('gigs-meta');
+  if (meta) meta.textContent = allGigs.length ? `${allGigs.length} events · next ${g?.window_days||45} days · updated ${g?.updated ? new Date(g.updated).toLocaleString() : '?'}` : '';
+  renderGigFilters(); renderGigs();
+}
+function renderGigFilters() {
+  const box = document.getElementById('gig-filters'); if (!box) return;
+  const labels = ['All', ...new Set((allGigs||[]).map(gigSrcLabel))];
+  box.innerHTML = labels.map(l => `<button class="gig-filter ${l===gigFilter?'active':''}" onclick="setGigFilter(${JSON.stringify(l).replace(/"/g,'&quot;')})">${esc(l)}</button>`).join('');
+}
+function setGigFilter(label) { gigFilter = label; renderGigFilters(); renderGigs(); }
+function renderGigs() {
+  const box = document.getElementById('gig-list'); if (!box) return;
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const tm = new Date(now.getTime() - now.getTimezoneOffset()*60000 + 86400000).toISOString().slice(0,10);
+  const items = (allGigs||[]).filter(i => i && i.date >= today && (gigFilter === 'All' || gigSrcLabel(i) === gigFilter));
+  if (!allGigs) { box.innerHTML = '<div class="loading">Events feed unavailable</div>'; return; }
+  if (!items.length) { box.innerHTML = '<div class="loading">No upcoming events</div>'; return; }
+  const byDate = {};
+  items.forEach(i => { (byDate[i.date] = byDate[i.date] || []).push(i); });
+  box.innerHTML = Object.keys(byDate).sort().map(d => {
+    const rows = byDate[d].map(it => `<a class="gig-row" href="${esc(it.url || '#')}" target="_blank" rel="noopener noreferrer">
+        <span class="gig-time">${esc(it.time || '—')}</span>
+        <span class="gig-main"><span class="gig-title">${esc(it.title || '')}</span>
+        <span class="gig-sub">${esc(it.venue || '')}${it.city ? ' · ' + esc(it.city) : ''}</span></span>
+        ${it.radar ? '<span class="gig-tag">Your artist</span>' : ''}<span class="gig-arrow">↗</span></a>`).join('');
+    return `<div class="gig-day"><div class="gig-day-head"><span class="gig-day-name">${esc(gigDayLabel(d, today, tm))}</span><span class="gig-day-sub">${byDate[d].length} event${byDate[d].length>1?'s':''}</span></div><div class="gig-rows">${rows}</div></div>`;
+  }).join('');
+}
+
+// ============================================================
 // MAIN RENDER + REFRESH
 // ============================================================
 async function refreshAll() {
@@ -534,6 +607,7 @@ async function refreshAll() {
   renderUpNext();
   renderHistory();
   renderTopArtists();
+  loadGigs();
   const updated = radio?.updated ? new Date(radio.updated*1000).toLocaleString() : 'never';
   document.getElementById('updated-label').textContent = `Data files updated ${updated} · now playing is LIVE (AzuraCast poll 30s) · history & enrichment sync every 30 min`;
   countdown = 60; updateCountdown();
