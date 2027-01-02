@@ -24,6 +24,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,15,.92)
 .nav-links{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .nav-links a{color:var(--text-muted);text-decoration:none;font-size:.75rem;transition:color .2s}
 .nav-links a:hover{color:#fff}
+/* site search (regex) */
+.sr-input{width:130px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.7rem;padding:.3rem .5rem;outline:none}
+.sr-input:focus{border-color:var(--accent)}
+.sr-results{position:fixed;right:12px;top:58px;width:360px;max-width:calc(100vw - 24px);max-height:60vh;overflow:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.4rem;z-index:99;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.sr-item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:.5rem .6rem;color:var(--text);cursor:pointer;font:inherit}
+.sr-item:hover{background:rgba(99,102,241,.15)}
+.sr-where{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
+.sr-snip{font-size:.72rem;color:var(--text-muted);line-height:1.4;word-break:break-word}
+.sr-snip mark{background:rgba(234,179,8,.35);color:#fff;border-radius:2px}
+.sr-empty{padding:.5rem .6rem;font-size:.72rem;color:var(--text-muted)}
+.sr-flash{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 /* Nav radio bar */
 .nav-radio{max-width:1100px;margin:0 auto;padding:0 1.5rem 5px;display:flex;align-items:center;gap:.6rem;font-size:.7rem;color:var(--muted)}
 .nav-radio-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:var(--green)}.nav-radio-dot.live{background:var(--red);animation:pulse 1.5s infinite}
@@ -208,6 +219,7 @@ footer .footer-links a:hover{color:#fff}
     <a href="#" class="nav-logo"><span class="logo-dot"></span>RC</a>
     <div class="nav-links">
       <a href="#about">Sobre</a><a href="#homelab">Homelab</a><a href="#experience">Experiência</a><a href="#projects">Projetos</a><a href="#news">Notícias</a>
+      <input id="siteSearch" class="sr-input" type="search" placeholder="🔍 /regex/" aria-label="Buscar na página (regex)" autocomplete="off">
       <div class="lang-toggle"><a href="index.html">EN</a><a href="index-pt.html" class="active">PT</a></div>
     </div>
   </div>
@@ -280,6 +292,7 @@ footer .footer-links a:hover{color:#fff}
   <div class="ticker-track" id="tickerTrack"></div>
 </div>
 
+<div id="searchResults" class="sr-results"></div>
 <script>
 // ============================================================
 // CONFIG — static files only, NO live API
@@ -794,6 +807,78 @@ function updateFooterStatus() {
 
 // STARTUP
 init();
+
+// ============================================================
+// SITE SEARCH — regex (case-insensitive), invalid pattern = literal
+// ============================================================
+(function(){
+  const input = document.getElementById('siteSearch');
+  const panel = document.getElementById('searchResults');
+  const LABELS = {about:'Sobre',homelab:'Homelab',experience:'Experiência',projects:'Projetos',news:'Notícias'};
+  const SEL = 'main h1,main h2,main h3,main h4,main p,main li,main blockquote,main .card-title,main .card-sub,section h1,section h2,section h3,section h4,section p,section li,section blockquote,section .card-title,section .card-sub';
+  let timer;
+  function matcher(q){
+    try { return new RegExp(q,'i'); }
+    catch(e){ return new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'); }
+  }
+  function marked(text, rx){
+    const frag = document.createDocumentFragment();
+    const g = new RegExp(rx.source, rx.flags + 'g');
+    let last = 0, m;
+    while ((m = g.exec(text)) && m[0]) {
+      frag.append(text.slice(last, m.index));
+      const mk = document.createElement('mark'); mk.textContent = m[0]; frag.append(mk);
+      last = m.index + m[0].length;
+    }
+    frag.append(text.slice(last));
+    return frag;
+  }
+  function search(){
+    const q = input.value.trim();
+    panel.textContent = '';
+    if (!q) { panel.style.display = 'none'; return; }
+    const rx = matcher(q);
+    const hits = [];
+    document.querySelectorAll(SEL).forEach(el => {
+      if (!el.offsetParent || el.parentElement.closest(SEL)) return;
+      const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      const idx = text ? text.search(rx) : -1;
+      if (idx >= 0) hits.push({el, text, idx});
+    });
+    panel.style.display = 'block';
+    if (!hits.length) {
+      const d = document.createElement('div'); d.className = 'sr-empty'; d.textContent = 'Nenhum resultado'; panel.append(d); return;
+    }
+    hits.slice(0, 20).forEach(h => {
+      const sec = h.el.closest('section');
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'sr-item';
+      const where = document.createElement('div'); where.className = 'sr-where';
+      where.textContent = sec ? (LABELS[sec.id] || sec.id || ((sec.querySelector('.section-title') || {}).innerText || '').split('\n')[0]) : '';
+      const snip = document.createElement('div'); snip.className = 'sr-snip';
+      const start = Math.max(0, h.idx - 40);
+      const slice = (start ? '…' : '') + h.text.slice(start, h.idx + 120) + (h.idx + 120 < h.text.length ? '…' : '');
+      snip.append(marked(slice, rx));
+      btn.append(where, snip);
+      btn.onclick = () => {
+        h.el.scrollIntoView({behavior:'smooth', block:'center'});
+        h.el.classList.add('sr-flash');
+        setTimeout(() => h.el.classList.remove('sr-flash'), 1800);
+        panel.style.display = 'none';
+      };
+      panel.append(btn);
+    });
+  }
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 120); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const first = panel.querySelector('.sr-item'); if (first) first.click(); }
+    if (e.key === 'Escape') { panel.style.display = 'none'; input.blur(); }
+  });
+  document.addEventListener('click', e => { if (!panel.contains(e.target) && e.target !== input) panel.style.display = 'none'; });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
+})();
 </script>
 </body>
 </html>

@@ -60,6 +60,17 @@ body{
 .sidebar-label{opacity:0;transition:opacity .2s;font-size:.78rem}
 .sidebar:hover .sidebar-label{opacity:1}
 .sidebar-footer{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%;padding:0 .5rem}
+/* site search (regex) */
+.sr-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.7rem;padding:.35rem .5rem;outline:none}
+.sr-input:focus{border-color:var(--accent)}
+.sr-results{position:fixed;left:calc(var(--sidebar-w-exp) + 12px);top:80px;width:360px;max-width:calc(100vw - 24px);max-height:60vh;overflow:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.4rem;z-index:999;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.sr-item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:.5rem .6rem;color:var(--text);cursor:pointer;font:inherit}
+.sr-item:hover{background:rgba(99,102,241,.15)}
+.sr-where{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
+.sr-snip{font-size:.72rem;color:var(--muted);line-height:1.4;word-break:break-word}
+.sr-snip mark{background:rgba(234,179,8,.35);color:#fff;border-radius:2px}
+.sr-empty{padding:.5rem .6rem;font-size:.72rem;color:var(--muted)}
+.sr-flash{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 .sidebar-time{font-size:.6rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center;line-height:1.3;white-space:nowrap}
 .sidebar-weather{display:flex;align-items:center;gap:.2rem;font-size:.6rem;color:var(--muted);cursor:default}
 .sidebar-weather .weather-icon{font-size:.9rem}
@@ -547,6 +558,7 @@ main{margin-left:var(--sidebar-w);min-height:100vh;padding-bottom:60px}
     </a>
   </nav>
   <div class="sidebar-footer">
+    <input id="siteSearch" class="sr-input" type="search" placeholder="🔍 /regex/" aria-label="Search page (regex)" autocomplete="off">
     <a href="index-pt.html" class="lang-switch" title="Português">PT</a>
     <div class="sidebar-time" id="sidebarTime" title="Dublin time"></div>
     <div class="sidebar-weather" id="sidebarWeather" title="Loading weather...">
@@ -967,6 +979,7 @@ main{margin-left:var(--sidebar-w);min-height:100vh;padding-bottom:60px}
 <!-- ============================================================
      JAVASCRIPT
      ============================================================ -->
+<div id="searchResults" class="sr-results"></div>
 <script>
 // ============================================================
 // SCROLL TO SECTION
@@ -1786,6 +1799,78 @@ async function init() {
   updateFooterStatus();
 }
 document.addEventListener('DOMContentLoaded', () => { init(); });
+
+// ============================================================
+// SITE SEARCH — regex (case-insensitive), invalid pattern = literal
+// ============================================================
+(function(){
+  const input = document.getElementById('siteSearch');
+  const panel = document.getElementById('searchResults');
+  const LABELS = {home:'Home',about:'About',resume:'Resume',experience:'Experience',expertises:'Expertises',skills:'Skills',recommendations:'Recommendations',portfolio:'Portfolio',projects:'Projects',homelab:'Homelab',support:'Support',news:'News',contact:'Contact'};
+  const SEL = 'main h1,main h2,main h3,main h4,main p,main li,main blockquote,main .card-title,main .card-sub,section h1,section h2,section h3,section h4,section p,section li,section blockquote,section .card-title,section .card-sub';
+  let timer;
+  function matcher(q){
+    try { return new RegExp(q,'i'); }
+    catch(e){ return new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'); }
+  }
+  function marked(text, rx){
+    const frag = document.createDocumentFragment();
+    const g = new RegExp(rx.source, rx.flags + 'g');
+    let last = 0, m;
+    while ((m = g.exec(text)) && m[0]) {
+      frag.append(text.slice(last, m.index));
+      const mk = document.createElement('mark'); mk.textContent = m[0]; frag.append(mk);
+      last = m.index + m[0].length;
+    }
+    frag.append(text.slice(last));
+    return frag;
+  }
+  function search(){
+    const q = input.value.trim();
+    panel.textContent = '';
+    if (!q) { panel.style.display = 'none'; return; }
+    const rx = matcher(q);
+    const hits = [];
+    document.querySelectorAll(SEL).forEach(el => {
+      if (!el.offsetParent || el.parentElement.closest(SEL)) return;
+      const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      const idx = text ? text.search(rx) : -1;
+      if (idx >= 0) hits.push({el, text, idx});
+    });
+    panel.style.display = 'block';
+    if (!hits.length) {
+      const d = document.createElement('div'); d.className = 'sr-empty'; d.textContent = 'No matches'; panel.append(d); return;
+    }
+    hits.slice(0, 20).forEach(h => {
+      const sec = h.el.closest('section');
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'sr-item';
+      const where = document.createElement('div'); where.className = 'sr-where';
+      where.textContent = sec ? (LABELS[sec.id] || sec.id || ((sec.querySelector('.section-title') || {}).innerText || '').split('\n')[0]) : '';
+      const snip = document.createElement('div'); snip.className = 'sr-snip';
+      const start = Math.max(0, h.idx - 40);
+      const slice = (start ? '…' : '') + h.text.slice(start, h.idx + 120) + (h.idx + 120 < h.text.length ? '…' : '');
+      snip.append(marked(slice, rx));
+      btn.append(where, snip);
+      btn.onclick = () => {
+        h.el.scrollIntoView({behavior:'smooth', block:'center'});
+        h.el.classList.add('sr-flash');
+        setTimeout(() => h.el.classList.remove('sr-flash'), 1800);
+        panel.style.display = 'none';
+      };
+      panel.append(btn);
+    });
+  }
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 120); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const first = panel.querySelector('.sr-item'); if (first) first.click(); }
+    if (e.key === 'Escape') { panel.style.display = 'none'; input.blur(); }
+  });
+  document.addEventListener('click', e => { if (!panel.contains(e.target) && e.target !== input) panel.style.display = 'none'; });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
+})();
 </script>
 </body>
 </html>
