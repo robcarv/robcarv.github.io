@@ -60,10 +60,12 @@ body{
 .sidebar-label{opacity:0;transition:opacity .2s;font-size:.78rem}
 .sidebar:hover .sidebar-label{opacity:1}
 .sidebar-footer{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%;padding:0 .5rem}
-/* site search (regex) */
-.sr-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.7rem;padding:.35rem .5rem;outline:none}
-.sr-input:focus{border-color:var(--accent)}
-.sr-results{position:fixed;left:calc(var(--sidebar-w-exp) + 12px);top:80px;width:360px;max-width:calc(100vw - 24px);max-height:60vh;overflow:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.4rem;z-index:999;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+/* site search (regex) — floating pill, always visible */
+.sr-top{position:fixed;top:12px;right:18px;z-index:1001;width:min(380px,calc(100vw - 36px))}
+.sr-input{width:100%;background:var(--bg-card);border:1px solid var(--accent);border-radius:99px;color:var(--text);font-size:.8rem;padding:.6rem 1rem;outline:none;box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 3px rgba(99,102,241,.15)}
+.sr-input:focus{box-shadow:0 4px 18px rgba(0,0,0,.45),0 0 0 4px rgba(99,102,241,.4)}
+.sr-results{position:fixed;top:60px;left:18px;width:min(380px,calc(100vw - 36px));max-height:60vh;overflow:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.4rem;z-index:1001;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+@media(max-width:768px){.sr-top{top:54px;right:8px;left:8px;width:auto}}
 .sr-item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:.5rem .6rem;color:var(--text);cursor:pointer;font:inherit}
 .sr-item:hover{background:rgba(99,102,241,.15)}
 .sr-where{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
@@ -515,6 +517,10 @@ main{margin-left:var(--sidebar-w);min-height:100vh;padding-bottom:60px}
 </head>
 <body>
 
+<div class="sr-top">
+  <input id="siteSearch" class="sr-input" type="search" placeholder="🔍 Search or regex — e.g. docker|proxmox" aria-label="Search page (word or regex)" autocomplete="off">
+</div>
+
 <!-- ============================================================
      SIDEBAR
      ============================================================ -->
@@ -558,7 +564,6 @@ main{margin-left:var(--sidebar-w);min-height:100vh;padding-bottom:60px}
     </a>
   </nav>
   <div class="sidebar-footer">
-    <input id="siteSearch" class="sr-input" type="search" placeholder="🔍 /regex/" aria-label="Search page (regex)" autocomplete="off">
     <a href="index-pt.html" class="lang-switch" title="Português">PT</a>
     <div class="sidebar-time" id="sidebarTime" title="Dublin time"></div>
     <div class="sidebar-weather" id="sidebarWeather" title="Loading weather...">
@@ -1838,6 +1843,9 @@ document.addEventListener('DOMContentLoaded', () => { init(); });
       if (idx >= 0) hits.push({el, text, idx});
     });
     panel.style.display = 'block';
+    const r = input.getBoundingClientRect();
+    panel.style.top = (r.bottom + 8) + 'px';
+    panel.style.left = Math.min(Math.max(8, r.left), Math.max(8, innerWidth - panel.offsetWidth - 8)) + 'px';
     if (!hits.length) {
       const d = document.createElement('div'); d.className = 'sr-empty'; d.textContent = 'No matches'; panel.append(d); return;
     }
